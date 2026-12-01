@@ -31,20 +31,22 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
   section{padding:96px 0;}
   .eyebrow{color:var(--muted);font-size:15px;max-width:420px;}
-  .btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .15s;}
-  .btn:hover{transform:translateY(-1px);}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 24px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .18s ease, box-shadow .18s ease;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,0.18);}
   .btn-dark{background:var(--ink);color:#fff;}
   .btn-white{background:#fff;color:var(--ink);}
-  .btn .arrow{width:34px;height:34px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .btn .arrow{width:34px;height:34px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .18s ease;}
+  .btn:hover .arrow{transform:translateX(3px);}
   .btn .arrow svg{width:14px;height:14px;}
-  .link-underline{text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:15px;color:var(--ink);}
+  .link-underline{text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:15px;color:var(--ink);transition:color .15s ease;}
+  .link-underline:hover{color:var(--orange);}
 
   /* header */
-  header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);}
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;}
-  header .logo-img{height:34px;width:auto;}
+  header .logo-img{height:38px;width:auto;}
   nav{display:flex;gap:30px;font-size:14.5px;font-weight:600;color:var(--ink);}
-  nav a{border-bottom:2px solid transparent;padding-bottom:4px;}
+  nav a{border-bottom:2px solid transparent;padding-bottom:4px;transition:border-color .15s ease;}
   nav a:hover{border-color:var(--orange);}
 
   /* hero */
@@ -56,27 +58,32 @@
   .hero-points li::before{content:"";width:9px;height:9px;background:var(--orange);flex-shrink:0;}
   .hero-ctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:8px;}
   .hero-ctas .link-underline{color:#fff;}
+  .hero-ctas .link-underline:hover{color:#ffd9a8;}
   .hero-photos{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:end;}
-  .hero-photos img{border-radius:16px;object-fit:cover;width:100%;}
-  .hero-photos .ph1{height:280px;}
-  .hero-photos .ph2{height:280px;}
+  .hero-photos figure{border-radius:16px;overflow:hidden;}
+  .hero-photos img{object-fit:cover;width:100%;height:280px;transition:transform .6s ease;}
+  .hero-photos figure:hover img{transform:scale(1.04);}
 
   .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:44px;}
   .sec-head h2{font-size:34px;color:var(--ink);}
 
   /* services grid */
   .services-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
-  .svc-card{padding:22px;border-right:1px solid var(--line);}
+  .svc-card{padding:22px;border-right:1px solid var(--line);transition:background .2s ease;}
   .svc-card:last-child{border-right:none;}
-  .svc-card img{height:90px;width:100%;object-fit:cover;border-radius:10px;margin-bottom:16px;}
+  .svc-card:hover{background:var(--bg-soft);}
+  .svc-photo{height:90px;width:100%;border-radius:10px;margin-bottom:16px;overflow:hidden;}
+  .svc-photo img{height:100%;width:100%;object-fit:cover;transition:transform .5s ease;}
+  .svc-card:hover .svc-photo img{transform:scale(1.06);}
   .svc-card h3{font-size:16px;margin-bottom:10px;color:var(--ink);}
   .svc-card p{font-size:13.5px;color:var(--muted);margin-bottom:16px;min-height:76px;}
   .pill-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;margin:0 6px 6px 0;color:var(--ink);}
 
   /* projects */
   .proj-stack{display:flex;flex-direction:column;gap:20px;}
-  .proj-card{position:relative;border-radius:var(--radius);overflow:hidden;height:360px;}
-  .proj-card img{width:100%;height:100%;object-fit:cover;}
+  .proj-card{position:relative;border-radius:var(--radius);overflow:hidden;height:380px;background:var(--ink);}
+  .proj-card>img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .proj-card:hover>img{transform:scale(1.03);}
   .proj-caption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(10,10,20,0.85),rgba(10,10,20,0));padding:40px 28px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
   .proj-caption .left{display:flex;align-items:center;gap:16px;}
   .proj-year{background:rgba(255,255,255,0.15);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;}
@@ -85,8 +92,9 @@
   .subsec-label{font-size:13px;color:var(--orange);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:48px 0 20px;}
   .subsec-label:first-child{margin-top:0;}
   .proj-grid-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .proj-card-sm{position:relative;border-radius:16px;overflow:hidden;height:220px;}
-  .proj-card-sm img{width:100%;height:100%;object-fit:cover;}
+  .proj-card-sm{position:relative;border-radius:16px;overflow:hidden;height:220px;background:var(--ink);}
+  .proj-card-sm img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .proj-card-sm:hover img{transform:scale(1.06);}
   .proj-card-sm .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(10,10,20,0.88),rgba(10,10,20,0));padding:28px 16px 14px;}
   .proj-card-sm .cap b{color:#fff;font-size:14.5px;display:block;}
   .proj-card-sm .cap span{color:rgba(255,255,255,0.75);font-size:12px;}
@@ -97,7 +105,8 @@
   .foundation .sec-head h2{color:#fff;}
   .foundation .eyebrow{color:rgba(255,255,255,0.6);}
   .mvc-layout{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:start;}
-  .mvc-layout img{border-radius:18px;width:100%;height:420px;object-fit:cover;}
+  .mvc-figure{border-radius:18px;overflow:hidden;position:sticky;top:110px;}
+  .mvc-figure img{width:100%;height:420px;object-fit:cover;}
   .mvc-list .mvc-item{padding:22px 0;border-top:1px solid rgba(255,255,255,0.15);display:grid;grid-template-columns:110px 1fr;gap:20px;}
   .mvc-item.active{border-top:2px solid var(--orange);}
   .mvc-item .label{color:rgba(255,255,255,0.5);font-size:13px;font-weight:700;letter-spacing:0.05em;}
@@ -113,8 +122,11 @@
 
   /* process */
   .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .proc-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;}
-  .proc-card img{height:140px;width:100%;object-fit:cover;}
+  .proc-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease;}
+  .proc-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
+  .proc-photo{height:140px;width:100%;overflow:hidden;}
+  .proc-photo img{height:100%;width:100%;object-fit:cover;transition:transform .5s ease;}
+  .proc-card:hover .proc-photo img{transform:scale(1.07);}
   .proc-card .body{padding:20px;}
   .proc-step{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
   .proc-card h3{font-size:18px;margin-bottom:8px;}
@@ -124,7 +136,7 @@
   .aftercare{background:var(--bg-soft);}
   .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:30px;}
   .t-item{position:relative;}
-  .t-item::before{content:"";position:absolute;left:-34px;top:4px;width:10px;height:10px;background:var(--line);}
+  .t-item::before{content:"";position:absolute;left:-34px;top:4px;width:10px;height:10px;background:var(--line);transition:background .3s ease, transform .3s ease;}
   .t-item.active::before{background:var(--orange);width:12px;height:12px;left:-35px;}
   .t-item .when{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
   .t-item h3{font-size:17px;margin-bottom:6px;}
@@ -132,7 +144,8 @@
 
   /* pricing */
   .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .price-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;}
+  .price-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease;}
+  .price-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
   .price-card.featured{border-color:var(--ink);background:var(--ink);color:#fff;}
   .price-card h3{font-size:14px;text-transform:uppercase;letter-spacing:0.06em;color:var(--orange);margin-bottom:14px;}
   .price-card ul{list-style:none;margin-bottom:24px;flex:1;}
@@ -143,7 +156,8 @@
   /* testimonials */
   .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .testi-card{position:relative;border-radius:18px;overflow:hidden;height:300px;}
-  .testi-card img{width:100%;height:100%;object-fit:cover;filter:brightness(0.6);}
+  .testi-card img{width:100%;height:100%;object-fit:cover;filter:brightness(0.6);transition:transform .6s ease;}
+  .testi-card:hover img{transform:scale(1.05);}
   .testi-body{position:absolute;left:0;right:0;bottom:0;padding:24px;}
   .testi-body p{color:#fff;font-size:15px;font-style:italic;margin-bottom:14px;}
   .testi-body b{color:#fff;font-size:14px;display:block;}
@@ -157,7 +171,10 @@
   .faq-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
   .faq-item{border-top:1px solid var(--line);padding:20px 0;cursor:pointer;}
   .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;}
-  .faq-plus{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .faq-plus{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:transform .25s ease;}
+  .faq-item.open .faq-plus{transform:rotate(45deg);}
+  .faq-item .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
   .faq-item p{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:520px;}
   .faq-img{border-radius:18px;height:100%;min-height:320px;object-fit:cover;width:100%;}
 
@@ -173,23 +190,50 @@
   .contact-info b{display:block;font-size:12px;letter-spacing:0.08em;color:var(--orange);text-transform:uppercase;margin-bottom:6px;}
   .form-card{background:var(--bg-soft);border-radius:var(--radius);padding:30px;}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-  input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:14px;font-family:inherit;}
+  input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font-size:14px;font-family:inherit;transition:border-color .15s ease;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);}
   label{font-size:12px;color:var(--muted);margin-bottom:6px;display:block;font-weight:600;}
   .full{grid-column:1/-1;}
   .form-card button{width:100%;justify-content:center;margin-top:8px;padding:14px;}
 
   /* footer */
   footer{border-top:1px solid var(--line);padding:56px 0 32px;}
+  .footer-logo{height:40px;margin-bottom:24px;}
   .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:40px;}
   .footer-grid h4{font-size:15px;margin-bottom:16px;}
   .footer-grid div ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted);}
+  .footer-grid div ul a:hover{color:var(--orange);}
   .footer-grid div p{font-size:14px;color:var(--muted);margin-bottom:8px;}
   .footer-bottom{display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+
+  /* ---------- TRANSITIONS (matching reference: scroll-driven + reveal) ---------- */
+  /* One-shot fade-up reveal, driven by IntersectionObserver (works everywhere) */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.16s;} .reveal.d3{transition-delay:.24s;} .reveal.d4{transition-delay:.32s;}
+
+  @media (prefers-reduced-motion: no-preference){
+    @supports (animation-timeline: view()){
+      /* Service photos wipe open left-to-right as the card scrolls into view (like reference's systems-photo) */
+      .svc-photo img{animation:photoWipe linear both;animation-timeline:view();animation-range:entry 0% entry 55%;}
+      /* Completed project cards stack & scale down as they pin (like reference's house-card-scale) */
+      .proj-stack .proj-card{position:sticky;top:100px;animation:cardShrink linear both;animation-timeline:view();animation-range:exit 0% exit 120%;}
+    }
+  }
+  @keyframes photoWipe{from{clip-path:inset(0 100% 0 0 round 10px);}to{clip-path:inset(0 0 0 0 round 10px);}}
+  @keyframes cardShrink{to{scale:.94;filter:brightness(.78);}}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{scroll-behavior:auto;}
+  }
 
   @media(max-width:900px){
     nav{display:none;}
     .hero h1{font-size:32px;}
     .hero-top,.hero-photos,.mvc-layout,.faq-layout,.contact-grid,.final-cta{grid-template-columns:1fr;}
+    .mvc-figure{position:static;}
+    .proj-stack .proj-card{position:static;animation:none;}
     .services-grid{grid-template-columns:repeat(2,1fr);}
     .svc-card{border-right:none;border-bottom:1px solid var(--line);}
     .process-grid,.values-grid,.pricing-grid,.testi-grid,.proj-grid-sm,.footer-grid{grid-template-columns:1fr;}
@@ -218,7 +262,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <div>
+      <div class="reveal in">
         <h1>One contractor. Every stage of your build, wired into one site team, start to finish.</h1>
         <ul class="hero-points">
           <li>Established 2020, backed by experience since 1990</li>
@@ -232,9 +276,9 @@
           <a href="#services" class="link-underline">How we work</a>
         </div>
       </div>
-      <div class="hero-photos">
-        <img src="assets/img/hero-main.jpg" alt="Commercial building" class="ph1">
-        <img src="assets/img/idc-tower.jpg" alt="IDC Tower" class="ph2">
+      <div class="hero-photos reveal in d1">
+        <figure><img src="assets/img/hero-main.jpg" alt="Commercial building"></figure>
+        <figure><img src="assets/img/idc-tower.jpg" alt="IDC Tower"></figure>
       </div>
     </div>
   </div>
@@ -242,40 +286,40 @@
 
 <section id="services">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Services offered</span>
         <h2>Five services, one contractor</h2>
       </div>
       <p class="eyebrow">Each works on its own and better together — integrated capabilities across the full project lifecycle.</p>
     </div>
-    <div class="services-grid">
+    <div class="services-grid reveal">
       <div class="svc-card">
-        <img src="assets/img/idc-tower.jpg" alt="Civil Engineering">
+        <div class="svc-photo"><img src="assets/img/idc-tower.jpg" alt="Civil Engineering"></div>
         <h3>Civil Engineering</h3>
         <p>Structural design, site engineering and build execution managed by our in-house team.</p>
         <span class="pill-tag">Structural</span><span class="pill-tag">Site mgmt</span>
       </div>
       <div class="svc-card">
-        <img src="assets/img/siruseri-commercial.jpg" alt="Project Management">
+        <div class="svc-photo"><img src="assets/img/siruseri-commercial.jpg" alt="Project Management"></div>
         <h3>Project Management</h3>
         <p>Scheduling, cost control and on-site coordination from groundbreaking to handover.</p>
         <span class="pill-tag">Scheduling</span><span class="pill-tag">Cost control</span>
       </div>
       <div class="svc-card">
-        <img src="assets/img/rainbow-pinnacle.jpg" alt="MEP Services">
+        <div class="svc-photo"><img src="assets/img/rainbow-pinnacle.jpg" alt="MEP Services"></div>
         <h3>MEP Services</h3>
         <p>Mechanical, electrical and plumbing systems designed and installed as one package.</p>
         <span class="pill-tag">Mechanical</span><span class="pill-tag">Electrical</span>
       </div>
       <div class="svc-card">
-        <img src="assets/img/lifestyle-trophy.jpg" alt="Design Consultancy">
+        <div class="svc-photo"><img src="assets/img/lifestyle-trophy.jpg" alt="Design Consultancy"></div>
         <h3>Design Consultancy</h3>
         <p>Architectural, structural and MEP design led by our in-house design team.</p>
         <span class="pill-tag">Architecture</span><span class="pill-tag">Structural</span>
       </div>
       <div class="svc-card">
-        <img src="assets/img/fortune-palace.jpg" alt="Turnkey Projects">
+        <div class="svc-photo"><img src="assets/img/fortune-palace.jpg" alt="Turnkey Projects"></div>
         <h3>Turnkey Projects</h3>
         <p>Single-contract delivery from design through fit-out — one scope, one handover.</p>
         <span class="pill-tag">Design-to-handover</span>
@@ -286,7 +330,7 @@
 
 <section id="projects" style="background:var(--bg-soft);">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Our work</span>
         <h2>Recent projects</h2>
@@ -294,23 +338,23 @@
       <p class="eyebrow">A selection of ongoing and completed developments across our portfolio.</p>
     </div>
 
-    <div class="subsec-label">Ongoing projects</div>
+    <div class="subsec-label reveal">Ongoing projects</div>
     <div class="proj-grid-sm">
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal">
         <img src="assets/img/idc-tower.jpg" alt="IDC Tower, OMR">
         <div class="cap"><b>IDC Tower, OMR</b><span>Commercial · 30,000 SQFT</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d1">
         <img src="assets/img/siruseri-commercial.jpg" alt="Commercial, Siruseri">
         <div class="cap"><b>Commercial, Siruseri</b><span>Commercial · 20,900 SQFT</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d2">
         <img src="assets/img/nest-residential.jpg" alt="EESAA's Nest">
         <div class="cap"><b>EESAA's Nest</b><span>Residential · 22,000 SQFT</span></div>
       </div>
     </div>
 
-    <div class="subsec-label">Completed projects</div>
+    <div class="subsec-label reveal">Completed projects</div>
     <div class="proj-stack">
       <div class="proj-card">
         <img src="assets/img/phoenix-tower.jpg" alt="Phoenix Tower, OMR">
@@ -328,27 +372,27 @@
       </div>
     </div>
     <div class="proj-grid-sm" style="margin-top:18px;">
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal">
         <img src="assets/img/fortune-palace.jpg" alt="Fortune Palace, Perambur">
         <div class="cap"><b>Fortune Palace, Perambur</b><span>Residential · 9,600 SQFT</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d1">
         <img src="assets/img/rainbow-pinnacle.jpg" alt="Rainbow Pinnacle">
         <div class="cap"><b>Rainbow Pinnacle</b><span>Residential · 78,000 SQFT · 11 Floors</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d2">
         <img src="assets/img/bsr-mall.jpg" alt="BSR Mall, Thuraipakkam">
         <div class="cap"><b>BSR Mall, Thuraipakkam</b><span>Commercial / Retail</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal">
         <img src="assets/img/nirvana-mylapore.jpg" alt="Nirvana, Mylapore">
         <div class="cap"><b>Nirvana, Mylapore</b><span>Residential · 8,500 SQFT</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d1">
         <img src="assets/img/morcha-villivakkam.jpg" alt="Morcha, Villivakkam">
         <div class="cap"><b>Morcha, Villivakkam</b><span>Residential · 8,000 SQFT</span></div>
       </div>
-      <div class="proj-card-sm">
+      <div class="proj-card-sm reveal d2">
         <img src="assets/img/amara-flats.jpg" alt="Amara Flats, Padur">
         <div class="cap"><b>Amara Flats, Padur</b><span>Residential · 6,000 SQFT</span></div>
       </div>
@@ -358,7 +402,7 @@
 
 <section class="foundation">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Our foundation</span>
         <h2>Mission, vision &amp; commitments</h2>
@@ -366,23 +410,23 @@
       <p class="eyebrow">Established in 2020, backed by experience from 1990 — delivering across Chennai, Bengaluru, Trichy, Madurai, Tuticorin, Thirunelveli and Warangal.</p>
     </div>
     <div class="mvc-layout">
-      <img src="assets/img/hero-main.jpg" alt="EESAA building">
+      <figure class="mvc-figure reveal"><img src="assets/img/phoenix-tower.jpg" alt="EESAA Phoenix Tower headquarters"></figure>
       <div class="mvc-list">
-        <div class="mvc-item active">
+        <div class="mvc-item active reveal">
           <span class="label">MISSION</span>
           <div>
             <h3>Leading South India by 2025</h3>
             <p>To be a leading Infrastructure Developer and Project Management Consultant in South India.</p>
           </div>
         </div>
-        <div class="mvc-item">
+        <div class="mvc-item reveal d1">
           <span class="label">VISION</span>
           <div>
             <h3>Extraordinary value, built in</h3>
             <p>Being passionate in building high-quality infrastructure, creating extraordinary value for customers.</p>
           </div>
         </div>
-        <div class="mvc-item">
+        <div class="mvc-item reveal d2">
           <span class="label">COMMITMENTS</span>
           <div>
             <h3>Integrity, quality, on time</h3>
@@ -396,26 +440,26 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">What drives us</span>
         <h2>Our core values</h2>
       </div>
     </div>
     <div class="values-grid">
-      <div class="value-card">
+      <div class="value-card reveal">
         <h3>Understanding</h3>
         <p>Responsible and respectful relationships with stakeholders, employees, colleagues, customers and workers.</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d1">
         <h3>Excellence</h3>
         <p>Deliver on time with excellent quality — do it right the first time, learn from failures, exceed standards.</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d2">
         <h3>Unity</h3>
         <p>Work cohesively with business partners, colleagues and customers through mutual trust and common purpose.</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d3">
         <h3>Responsibility</h3>
         <p>Be responsible, sensitive and concerned about customers and the regions in which we operate.</p>
       </div>
@@ -425,7 +469,7 @@
 
 <section id="process" style="background:var(--bg-soft);">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">How a project runs</span>
         <h2>From site visit to handover</h2>
@@ -433,32 +477,32 @@
       <p class="eyebrow">One team manages the project across its full lifecycle — no subcontracted hand-offs.</p>
     </div>
     <div class="process-grid">
-      <div class="proc-card">
-        <img src="assets/img/idc-tower.jpg" alt="Consultation">
+      <div class="proc-card reveal">
+        <div class="proc-photo"><img src="assets/img/idc-tower.jpg" alt="Consultation"></div>
         <div class="body">
           <div class="proc-step">Step 1</div>
           <h3>Consultation</h3>
           <p>We review the site, scope and goals before design begins.</p>
         </div>
       </div>
-      <div class="proc-card">
-        <img src="assets/img/lifestyle-trophy.jpg" alt="Design">
+      <div class="proc-card reveal d1">
+        <div class="proc-photo"><img src="assets/img/lifestyle-trophy.jpg" alt="Design"></div>
         <div class="body">
           <div class="proc-step">Step 2</div>
           <h3>Design</h3>
           <p>Architectural, structural and MEP drawings finalized by our design team.</p>
         </div>
       </div>
-      <div class="proc-card">
-        <img src="assets/img/siruseri-commercial.jpg" alt="Construction">
+      <div class="proc-card reveal d2">
+        <div class="proc-photo"><img src="assets/img/siruseri-commercial.jpg" alt="Construction"></div>
         <div class="body">
           <div class="proc-step">Step 3</div>
           <h3>Construction</h3>
           <p>Civil engineering and MEP execution managed by our own project teams.</p>
         </div>
       </div>
-      <div class="proc-card">
-        <img src="assets/img/phoenix-tower.jpg" alt="Handover">
+      <div class="proc-card reveal d3">
+        <div class="proc-photo"><img src="assets/img/phoenix-tower.jpg" alt="Handover"></div>
         <div class="body">
           <div class="proc-step">Step 4</div>
           <h3>Handover</h3>
@@ -471,29 +515,29 @@
 
 <section class="aftercare">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Beyond handover</span>
         <h2>Still on our list, after the keys change hands</h2>
       </div>
     </div>
     <div class="timeline">
-      <div class="t-item active">
+      <div class="t-item active reveal">
         <div class="when">Handover day</div>
         <h3>Full walkthrough</h3>
         <p>Every system explained, documentation handed over, snag list closed before sign-off.</p>
       </div>
-      <div class="t-item">
+      <div class="t-item reveal d1">
         <div class="when">First 90 days</div>
         <h3>Defect liability period</h3>
         <p>Any finishing or system issues raised in the early months are corrected at our cost.</p>
       </div>
-      <div class="t-item">
+      <div class="t-item reveal d2">
         <div class="when">Year one</div>
         <h3>Scheduled maintenance visit</h3>
         <p>A structured check of MEP systems, finishes and structural elements.</p>
       </div>
-      <div class="t-item">
+      <div class="t-item reveal d3">
         <div class="when">Ongoing</div>
         <h3>A number you can call</h3>
         <p>Our operations team stays reachable for support on anything we've built.</p>
@@ -504,7 +548,7 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Ways to start</span>
         <h2>Built around your project type</h2>
@@ -512,7 +556,7 @@
       <p class="eyebrow">Final pricing follows a site visit and scope review — these are starting points.</p>
     </div>
     <div class="pricing-grid">
-      <div class="price-card">
+      <div class="price-card reveal">
         <h3>Consultation</h3>
         <ul>
           <li>Site &amp; land assessment</li>
@@ -521,7 +565,7 @@
         </ul>
         <a href="#contact" class="btn btn-dark" style="align-self:flex-start;">BOOK A VISIT<span class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
-      <div class="price-card featured">
+      <div class="price-card featured reveal d1">
         <h3>Full Construction</h3>
         <ul>
           <li>Layout &amp; approvals</li>
@@ -531,7 +575,7 @@
         </ul>
         <a href="#contact" class="btn btn-white" style="align-self:flex-start;">GET A QUOTE<span class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
-      <div class="price-card">
+      <div class="price-card reveal d2">
         <h3>MEP Fit-out</h3>
         <ul>
           <li>Mechanical &amp; electrical design</li>
@@ -546,7 +590,7 @@
 
 <section id="team">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Who we are</span>
         <h2>Leadership &amp; team</h2>
@@ -554,19 +598,19 @@
       <p class="eyebrow">Project delivery, operations, design and technical services.</p>
     </div>
     <div class="values-grid">
-      <div class="value-card">
+      <div class="value-card reveal">
         <h3>K.V. Sridharan</h3>
         <p>Director – Projects</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d1">
         <h3>S. Gunaseelan</h3>
         <p>Director – Operations</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d2">
         <h3>Chakrika</h3>
         <p>Design Head — Architect, Structural &amp; MEP Services</p>
       </div>
-      <div class="value-card">
+      <div class="value-card reveal d3">
         <h3>Sheik Abdul Rahuman</h3>
         <p>Services Head</p>
       </div>
@@ -576,28 +620,28 @@
 
 <section class="testimonials">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">What clients say</span>
         <h2>Living with the build</h2>
       </div>
     </div>
     <div class="testi-grid">
-      <div class="testi-card">
+      <div class="testi-card reveal">
         <img src="assets/img/phoenix-tower.jpg" alt="">
         <div class="testi-body">
           <p>"One point of contact from the land purchase through to handover."</p>
           <b>Client Name</b><span>Commercial Project</span>
         </div>
       </div>
-      <div class="testi-card">
+      <div class="testi-card reveal d1">
         <img src="assets/img/rainbow-pinnacle.jpg" alt="">
         <div class="testi-body">
           <p>"The MEP coordination alone saved months compared to our last build."</p>
           <b>Client Name</b><span>Residential Project</span>
         </div>
       </div>
-      <div class="testi-card">
+      <div class="testi-card reveal d2">
         <img src="assets/img/lifestyle-trophy.jpg" alt="">
         <div class="testi-body">
           <p>"Their layout review caught issues our architect missed before we broke ground."</p>
@@ -610,39 +654,39 @@
 
 <section id="faq" style="background:var(--bg-soft);">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Questions</span>
         <h2>Frequently asked</h2>
       </div>
     </div>
     <div class="faq-layout">
-      <div>
-        <div class="faq-item">
+      <div class="reveal">
+        <div class="faq-item open">
           <div class="faq-q">Do you handle land acquisition for clients without a plot yet?<span class="faq-plus">+</span></div>
-          <p>Yes — we source, verify and acquire land on behalf of clients before starting layout and design.</p>
+          <div class="faq-a"><p>Yes — we source, verify and acquire land on behalf of clients before starting layout and design.</p></div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Can you take on MEP work for a building you didn't construct?<span class="faq-plus">+</span></div>
-          <p>Yes, MEP fit-out can be contracted separately for existing structures.</p>
+          <div class="faq-a"><p>Yes, MEP fit-out can be contracted separately for existing structures.</p></div>
         </div>
         <div class="faq-item">
           <div class="faq-q">How long does a typical residential build take?<span class="faq-plus">+</span></div>
-          <p>Timelines vary by scope, but most projects move from design approval to handover within 9–14 months.</p>
+          <div class="faq-a"><p>Timelines vary by scope, but most projects move from design approval to handover within 9–14 months.</p></div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Do you provide a fixed quote before construction starts?<span class="faq-plus">+</span></div>
-          <p>Yes, a fixed quote is issued after the site review and design stage, before construction begins.</p>
+          <div class="faq-a"><p>Yes, a fixed quote is issued after the site review and design stage, before construction begins.</p></div>
         </div>
       </div>
-      <img src="assets/img/siruseri-commercial.jpg" alt="" class="faq-img">
+      <img src="assets/img/siruseri-commercial.jpg" alt="" class="faq-img reveal d1">
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <div class="final-cta">
+    <div class="final-cta reveal">
       <div>
         <h2>Let's walk your site</h2>
         <p>Tell us a little about the project. Our team will call to arrange a site visit, usually within a working day.</p>
@@ -653,7 +697,7 @@
     </div>
 
     <div class="contact-grid">
-      <div class="contact-info">
+      <div class="contact-info reveal">
         <span class="eyebrow">Get in touch</span>
         <h2 style="margin:14px 0 28px;font-size:28px;">Request a consultation</h2>
         <div>
@@ -673,7 +717,7 @@
           www.eesaa.net
         </div>
       </div>
-      <div class="form-card">
+      <div class="form-card reveal d1">
         <div class="form-row">
           <div><label>Name</label><input type="text" placeholder="Your name"></div>
           <div><label>Phone</label><input type="text" placeholder="Phone number"></div>
@@ -707,6 +751,7 @@
 
 <footer>
   <div class="wrap">
+    <img src="assets/img/eesaa-logo.png" alt="EESAA Constructions" class="footer-logo">
     <div class="footer-grid">
       <div>
         <h4>Services</h4>
@@ -742,13 +787,27 @@
 </footer>
 
 <script>
+  // FAQ accordion
   document.querySelectorAll('.faq-item').forEach(item=>{
-    item.addEventListener('click',()=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
       const open = item.classList.contains('open');
       document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
       if(!open) item.classList.add('open');
     });
   });
+
+  // Scroll-reveal (IntersectionObserver) — universal fade-up, matches reference's reveal feel
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+  }
 </script>
 
 </body>
