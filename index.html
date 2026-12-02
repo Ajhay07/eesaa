@@ -305,6 +305,8 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 #systems .sys-col__haze { position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in oklab, var(--color-10) 26%, var(--color-1)) 0%, color-mix(in oklab, var(--color-8) 9%, var(--color-1)) 55%, var(--color-3) 100%); }
 #systems .sys-col__photo { aspect-ratio: 1 / 1.05; }
 #systems .sys-col__title { margin-top: 20px; font-size: clamp(20px, 1.75vw, 24px); transform-origin: 0 0; }
+#systems .sys-col__title a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s ease; }
+#systems .sys-col__title a:hover, #systems .sys-col__title a:focus-visible { background-size: 100% 1px; }
 #systems .sys-col__text { margin-top: 10px; color: var(--color-4); font-size: 15px; line-height: 1.55; }
 #systems .sys-col__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 18px; }
 @media (max-width: 1023px) {
@@ -756,44 +758,51 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="systems" data-8b-section="systems">
   <div class="l-wrap sys-stage">
     <header class="l-head">
-      <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Five services, one contractor</h2>
+      <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Six services, one contractor</h2>
       <p class="m-text">Each works on its own and better together — integrated capabilities across the full project lifecycle.</p>
     </header>
     <div class="sys-row" data-8b-items=":scope > .sys-col">
       <article class="sys-col" id="systems-lighting">
         <span class="sys-col__haze" aria-hidden="true"></span>
         <figure class="m-frame sys-col__photo"><img src="assets/img/idc-tower.jpg" alt="A modern commercial building by EESAA" width="1600" height="1067" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Civil Engineering</h3>
+        <h3 class="m-text-3 sys-col__title"><a href="services/civil-engineering.html">Civil Engineering</a></h3>
         <p class="m-text sys-col__text">Structural design, site engineering and build execution managed by our in-house team.</p>
         <ul class="sys-col__tags"><li class="m-badge">Structural</li><li class="m-badge">Site work</li><li class="m-badge">Execution</li></ul>
       </article>
       <article class="sys-col" id="systems-heating">
         <span class="sys-col__haze" aria-hidden="true"></span>
         <figure class="m-frame sys-col__photo"><img src="assets/img/siruseri-commercial.jpg" alt="A construction site in progress" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Project Management</h3>
+        <h3 class="m-text-3 sys-col__title"><a href="services/project-management.html">Project Management</a></h3>
         <p class="m-text sys-col__text">Scheduling, cost control and on-site coordination from groundbreaking to handover.</p>
         <ul class="sys-col__tags"><li class="m-badge">Scheduling</li><li class="m-badge">Cost control</li><li class="m-badge">QA/QC</li></ul>
       </article>
       <article class="sys-col" id="systems-shading">
         <span class="sys-col__haze" aria-hidden="true"></span>
         <figure class="m-frame sys-col__photo"><img src="assets/img/rainbow-pinnacle.jpg" alt="Rainbow Pinnacle residential tower" width="974" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">MEP Services</h3>
+        <h3 class="m-text-3 sys-col__title"><a href="services/mep-services.html">MEP Services</a></h3>
         <p class="m-text sys-col__text">Mechanical, electrical and plumbing systems designed and installed as one coordinated package.</p>
         <ul class="sys-col__tags"><li class="m-badge">Mechanical</li><li class="m-badge">Electrical</li><li class="m-badge">Plumbing</li></ul>
       </article>
       <article class="sys-col" id="systems-security">
         <span class="sys-col__haze" aria-hidden="true"></span>
         <figure class="m-frame sys-col__photo"><img src="assets/img/lifestyle-trophy.jpg" alt="A designed residential building elevation" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Design Consultancy</h3>
+        <h3 class="m-text-3 sys-col__title"><a href="services/design-consultancy.html">Design Consultancy</a></h3>
         <p class="m-text sys-col__text">Architectural, structural and MEP design led by our in-house design team.</p>
         <ul class="sys-col__tags"><li class="m-badge">Architecture</li><li class="m-badge">Structural</li><li class="m-badge">MEP design</li></ul>
       </article>
       <article class="sys-col" id="systems-sound">
         <span class="sys-col__haze" aria-hidden="true"></span>
         <figure class="m-frame sys-col__photo"><img src="assets/img/fortune-palace.jpg" alt="Fortune Palace completed residential building" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Turnkey Projects</h3>
+        <h3 class="m-text-3 sys-col__title"><a href="services/turnkey-projects.html">Turnkey Projects</a></h3>
         <p class="m-text sys-col__text">Single-contract delivery from design through fit-out — one scope, one handover, keys in hand.</p>
         <ul class="sys-col__tags"><li class="m-badge">Design-build</li><li class="m-badge">Fit-out</li><li class="m-badge">Handover</li></ul>
+      </article>
+      <article class="sys-col" id="systems-hvac">
+        <span class="sys-col__haze" aria-hidden="true"></span>
+        <figure class="m-frame sys-col__photo"><img src="assets/img/bsr-mall.jpg" alt="A commercial building fitted with HVAC systems by EESAA" width="1600" height="1067" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title"><a href="services/hvac-systems.html">HVAC Systems</a></h3>
+        <p class="m-text sys-col__text">Cooling load design, VRF and ducted systems, ventilation and controls sized to the building.</p>
+        <ul class="sys-col__tags"><li class="m-badge">VRF/VRV</li><li class="m-badge">Ducted AC</li><li class="m-badge">Ventilation</li></ul>
       </article>
     </div>
   </div>
@@ -1154,11 +1163,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="m-surface ft-col">
         <h2 class="m-text-3">Services</h2>
         <ul>
-          <li><a class="m-link" href="#systems-lighting">Civil Engineering</a></li>
-          <li><a class="m-link" href="#systems-heating">Project Management</a></li>
-          <li><a class="m-link" href="#systems-shading">MEP Services</a></li>
-          <li><a class="m-link" href="#systems-security">Design Consultancy</a></li>
-          <li><a class="m-link" href="#systems-sound">Turnkey Projects</a></li>
+          <li><a class="m-link" href="services/civil-engineering.html">Civil Engineering</a></li>
+          <li><a class="m-link" href="services/project-management.html">Project Management</a></li>
+          <li><a class="m-link" href="services/mep-services.html">MEP Services</a></li>
+          <li><a class="m-link" href="services/design-consultancy.html">Design Consultancy</a></li>
+          <li><a class="m-link" href="services/turnkey-projects.html">Turnkey Projects</a></li>
+          <li><a class="m-link" href="services/hvac-systems.html">HVAC Systems</a></li>
         </ul>
       </div>
       <div class="m-surface ft-col">
