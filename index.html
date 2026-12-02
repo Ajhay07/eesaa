@@ -554,7 +554,7 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @property --motion-pane { syntax: '<number>'; inherits: false; initial-value: 50; }
 [data-8b-live] [data-8b-motion~="clear"] .m-reeds { --pane: var(--motion-pane); animation: motion-clear 1s var(--ease-power2-inout) both paused; }
 [data-8b-live] [data-8b-motion~="clear"].is-in .m-reeds { animation-play-state: running; }
-@keyframes motion-clear { 0% { --motion-pane: 100; } 100% { --motion-pane: 50; } }
+@keyframes motion-clear { 0% { --motion-pane: 100; } 100% { --motion-pane: 0; } }
 [data-8b-live] [data-8b-motion~="rise"] { animation: motion-rise .9s var(--ease-expo-out) backwards paused; }
 [data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
 @keyframes motion-rise { 0% { translate: 0 55%; clip-path: inset(0% 0% 100% 0%); } 100% { translate: 0 0; clip-path: inset(0% 0% -20% 0%); } }
